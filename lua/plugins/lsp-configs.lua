@@ -1,4 +1,4 @@
----@diagnostic disable: missing-fields, assign-type-mismatch, param-type-mismatch
+---@diagnostic disable: missing-fields
 
 ---Enable either lua_ls or emmylua_ls
 ---@param lsp_name 'lua_ls' | 'emmylua_ls'
@@ -111,39 +111,43 @@ return  --[[@type LazyPluginSpec]]{
         systemd_lsp = {
           mason = false,
           enabled = true,
-          root_dir = (function()
-            local systemd_unit_filetypes = { -- Credit to @magnuslarsen
-              -- systemd unit files
-              '*.service',
-              '*.socket',
-              '*.timer',
-              '*.mount',
-              '*.automount',
-              '*.swap',
-              '*.target',
-              '*.path',
-              '*.slice',
-              '*.scope',
-              '*.device',
-              -- Podman Quadlet files
-              '*.container',
-              '*.volume',
-              '*.network',
-              '*.kube',
-              '*.pod',
-              '*.build',
-              '*.image',
-            }
-
-            return root_dir_from(systemd_unit_filetypes)
-          end)(),
+          root_dir = root_dir_from( -- Credit to @magnuslarsen
+            -- systemd unit files
+            '*.service',
+            '*.socket',
+            '*.timer',
+            '*.mount',
+            '*.automount',
+            '*.swap',
+            '*.target',
+            '*.path',
+            '*.slice',
+            '*.scope',
+            '*.device',
+            -- Podman Quadlet files
+            '*.container',
+            '*.volume',
+            '*.network',
+            '*.kube',
+            '*.pod',
+            '*.build',
+            '*.image'
+          ),
         },
         -- SharpLsp
         sharplsp = {
           enabled = true,
           cmd = { 'sharplsp' },
           root_dir = root_dir_from('*.sln', '*.slnx', '*.csproj', '*.fsproj'),
-          filetypes = { 'csharp', 'cs', 'csproj', 'razor' },
+          filetypes = {
+            'csharp',
+            'cs',
+            'csproj',
+            'razor',
+            'fsharp',
+            'fs',
+            'fsproj',
+          },
           capabilities = capabilities,
         },
         -- fsautocomplete
