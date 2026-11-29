@@ -257,6 +257,7 @@ return  --[[@type LazyPluginSpec]]{
           },
           filetypes = { 'spec' },
           root_markers = { '.git' },
+          capabilities = capabilities,
         },
         -- rpmspec
         rpmspec = {
