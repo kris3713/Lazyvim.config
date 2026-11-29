@@ -557,7 +557,6 @@ return  --[[@type (LazyPluginSpec[])]]{
           eslint_d = require('none-ls.code_actions.eslint_d'),
           shellcheck = require('none-ls-shellcheck.code_actions'),
         },
-
         formatting = {
           golangci_lint = require('none-ls.formatting.golangci_lint'),
           jq = require('none-ls.formatting.jq'),
@@ -568,7 +567,6 @@ return  --[[@type (LazyPluginSpec[])]]{
           tex_fmt = require('none-ls.formatting.tex_fmt'),
           yq = require('none-ls.formatting.yq'),
         },
-
         diagnostics = {
           eslint_d = require('none-ls.diagnostics.eslint_d'),
           oxlint = require('none-ls.diagnostics.oxlint'),
@@ -625,6 +623,7 @@ return  --[[@type (LazyPluginSpec[])]]{
         formatting.cmake_format,
         formatting.erb_lint,
         formatting.fish_indent,
+        formatting.fantomas,
         formatting.gofumpt,
         formatting.goimports_reviser,
         exts.formatting.golangci_lint,
