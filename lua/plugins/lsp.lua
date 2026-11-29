@@ -99,6 +99,7 @@ return  --[[@type (LazyPluginSpec[])]]{
     opts = {
       filewatching = 'roslyn',
     },
+    enabled = false
   },
   {
     'jmbuhr/otter.nvim',

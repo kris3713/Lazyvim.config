@@ -140,13 +140,10 @@ return  --[[@type LazyPluginSpec]]{
           cmd = { 'sharplsp' },
           root_dir = root_dir_from('*.sln', '*.slnx', '*.csproj', '*.fsproj'),
           filetypes = {
-            'csharp',
             'cs',
-            'csproj',
             'razor',
-            'fsharp',
             'fs',
-            'fsproj',
+            'fsharp',
           },
           capabilities = capabilities,
         },
@@ -407,21 +404,18 @@ return  --[[@type LazyPluginSpec]]{
             (function()
               local userhome_dir = os.getenv('HOME')
 
-              local file_path = vim
-                .system({
-                  'ls',
-                  '-d',
-                  userhome_dir .. '/.vscode/extensions/tintoy.msbuild-project-tools-*/language-server',
-                }, {
-                  text = true,
-                })
-                :wait()
-              local true_path = file_path.stdout
-              if not true_path then
-                return ''
+              local blob_exp = userhome_dir
+                .. '/.vscode/extensions/tintoy.msbuild-project-tools-*/language-server/MSBuildProjectTools.LanguageServer.Host.dll'
+              local files = vim.fn.glob(blob_exp)
+              local file_list = vim.split(files, '\n')
+
+              for _, filepath in ipairs(file_list) do
+                if filepath then
+                  return filepath
+                end
               end
 
-              return true_path
+              return ''
             end)(),
           },
         },
