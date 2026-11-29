@@ -132,6 +132,11 @@ return  --[[@type LazyPluginSpec]]{
             on_dir((util.root_pattern(systemd_unit_filetypes))(fname))
           end,
         },
+        -- fsautocomplete
+        fsautocomplete = {
+          mason = false,
+          enabled = true,
+        },
         -- just-lsp
         just = {
           mason = false,
