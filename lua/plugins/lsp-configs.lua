@@ -1,4 +1,4 @@
----@diagnostic disable: missing-fields, type-not-found, assign-type-mismatch, generic-constraint-mismatch, param-type-mismatch
+---@diagnostic disable: missing-fields, assign-type-mismatch, param-type-mismatch
 
 ---Enable either lua_ls or emmylua_ls
 ---@param lsp_name 'lua_ls' | 'emmylua_ls'
