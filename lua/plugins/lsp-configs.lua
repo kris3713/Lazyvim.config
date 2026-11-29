@@ -283,7 +283,7 @@ return  --[[@type LazyPluginSpec]]{
         -- docker_compose_language_service
         docker_compose_language_service = {
           mason = false,
-          enabled = true,
+          enabled = false,
         },
         -- docker_language_server
         docker_language_server = {
