@@ -48,6 +48,7 @@ end
 
 -- MSBuild
 -- local msbuild = os.getenv('MSBUILD_LSP')
+
 -- harper dictionary path
 local harperDictPath = os.getenv('HOME') .. '/MEGA/harperdict.txt'
 
