@@ -46,9 +46,6 @@ local function enable_lua_ls(lsp_name)
   return false
 end
 
--- MSBuild
--- local msbuild = os.getenv('MSBUILD_LSP')
-
 -- harper dictionary path
 local harperDictPath = os.getenv('HOME') .. '/MEGA/harperdict.txt'
 
@@ -374,10 +371,32 @@ return  --[[@type LazyPluginSpec]]{
           mason = false,
         },
         -- MSBuild
-        -- msbuild_project_tools_server = {
-        --   enabled = msbuild ~= nil and msbuild ~= '',
-        --   cmd = { 'dotnet', msbuild .. '/MSBuildProjectTools.LanguageServer.Host.dll' }
-        -- },
+        msbuild_project_tools_server = {
+          enabled = true,
+          cmd = {
+            'dotnet',
+            (function()
+              local userhome_dir = os.getenv('HOME')
+
+              local file_path = vim
+                .system({
+                  'ls',
+                  '-d',
+                  userhome_dir .. '/.vscode/extensions/tintoy.msbuild-project-tools-*/language-server',
+                }, {
+                  text = true,
+                })
+                :wait()
+              local true_path = file_path.stdout
+
+              if not true_path then
+                return ''
+              end
+
+              return true_path
+            end)(),
+          },
+        },
         -- cssls
         cssls = {
           mason = false,
