@@ -32,4 +32,5 @@ return  --[[@type LazyPluginSpec]]{
   'tpope/vim-repeat',
   'RRethy/nvim-treesitter-endwise',
   'nickel-lang/vim-nickel',
+  'adelarsq/neofsharp.vim',
 }
