@@ -79,7 +79,7 @@ vim.filetype.add({
 -- Register msbuild as xml
 vim.treesitter.language.register('xml', { 'msbuild' })
 
--- User rpmspec for spec file extension
+-- Register spec as rpm
 vim.treesitter.language.register('rpmspec', { 'spec' })
 
 -- `composer.lock`

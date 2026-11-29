@@ -182,9 +182,20 @@ create_autocmd('FileType', {
   group = create_augroup('rpmspec'),
   pattern = '*.spec',
   callback = function(args)
-    vim.treesitter.start(args.buf, 'rpmspec')
+    local bufnr = args.buf
+    vim.treesitter.start(bufnr, 'rpmspec')
 
-    vim.bo.commentstring = '# %s'
-    vim.bo.comments = 'b:#'
+    vim.bo[bufnr].commentstring = '# %s'
+    vim.bo[bufnr].comments = 'b:#'
+  end,
+})
+
+-- Set fsproj to msbuild
+vim.api.nvim_create_autocmd('FileType', {
+  group = create_augroup('fsproj_to_msbuild'),
+  pattern = '*fsproj',
+  callback = function(args)
+    local bufnr = args.buf
+    vim.bo[bufnr].filetype = 'msbuild'
   end,
 })
