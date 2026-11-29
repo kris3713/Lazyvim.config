@@ -46,17 +46,29 @@ local function enable_lua_ls(lsp_name)
   return false
 end
 
+-- Thanks to @nozzlegear
+-- https://github.com/nozzlegear/dotfiles/blob/57252a6ec77e82ba1f4a9eeee8da89e9c1d161e3/.config/nvim/lua/lspconfigs/init.lua#L7
+--
+-- vim.lsp.enable's FileType handler invokes config.root_dir(bufnr, on_dir) and
+-- only spawns the client from within on_dir. lspconfig.util.root_pattern returns
+-- an old-style (filename) -> string function that never calls on_dir, so clients
+-- with that root_dir silently never attach. Wrap it into the new signature.
+local function root_dir_from(...)
+  local get_root_dir = require('lspconfig.util').root_pattern(...)
+
+  ---@param bufnr integer
+  ---@param on_dir fun(root_dir: string?)
+  return function(bufnr, on_dir)
+    on_dir(get_root_dir(vim.api.nvim_buf_get_name(bufnr)))
+  end
+end
+
 -- harper dictionary path
 local harperDictPath = os.getenv('HOME') .. '/MEGA/harperdict.txt'
 
 -- Adds important capabilities to the LSP client
-local function capabilities()
-  local client_capabilities = vim.lsp.protocol.make_client_capabilities()
-  ---@diagnostic disable-next-line: need-check-nil
-  client_capabilities.textDocument.completion.completionItem.snippetSupport = true
-  --- @diagnostic disable-next-line: incomplete-signature-doc
-  return client_capabilities
-end
+---@type lsp.ClientCapabilities
+local capabilities = require('cmp_nvim_lsp').default_capabilities()
 
 -- ---Opens the hover window
 -- local function hover_open()
@@ -99,11 +111,7 @@ return  --[[@type LazyPluginSpec]]{
         systemd_lsp = {
           mason = false,
           enabled = true,
-          ---@param bufnr integer
-          ---@param on_dir any|fun(...: any): any
-          root_dir = function(bufnr, on_dir)
-            local fname = vim.api.nvim_buf_get_name(bufnr)
-
+          root_dir = (function()
             local systemd_unit_filetypes = { -- Credit to @magnuslarsen
               -- systemd unit files
               '*.service',
@@ -127,15 +135,21 @@ return  --[[@type LazyPluginSpec]]{
               '*.image',
             }
 
-            local util = require('lspconfig.util')
-
-            on_dir((util.root_pattern(systemd_unit_filetypes))(fname))
-          end,
+            return root_dir_from(systemd_unit_filetypes)
+          end)(),
+        },
+        -- SharpLsp
+        sharplsp = {
+          enabled = true,
+          cmd = { 'sharplsp' },
+          root_dir = root_dir_from('*.sln', '*.slnx', '*.csproj', '*.fsproj'),
+          filetypes = { 'csharp', 'cs', 'csproj', 'razor' },
+          capabilities = capabilities,
         },
         -- fsautocomplete
         fsautocomplete = {
           mason = false,
-          enabled = true,
+          enabled = false,
         },
         -- just-lsp
         just = {
@@ -161,7 +175,7 @@ return  --[[@type LazyPluginSpec]]{
         neocmake = {
           mason = false,
           enabled = true,
-          capabilities = capabilities(),
+          capabilities = capabilities,
         },
         -- steep
         steep = {
@@ -410,7 +424,7 @@ return  --[[@type LazyPluginSpec]]{
         cssls = {
           mason = false,
           enabled = true,
-          capabilities = capabilities(),
+          capabilities = capabilities,
         },
         -- powershell_es
         powershell_es = {
@@ -440,7 +454,7 @@ return  --[[@type LazyPluginSpec]]{
         html = {
           mason = false,
           enabled = false,
-          capabilities = capabilities(),
+          capabilities = capabilities,
         },
         -- superhtml
         superhtml = {
@@ -489,7 +503,7 @@ return  --[[@type LazyPluginSpec]]{
         jsonls = {
           enabled = true,
           mason = false,
-          capabilities = capabilities(),
+          capabilities = capabilities,
           -- lazy-load schemaStore when needed
           before_init = function(_, new_config)
             local schemas = require('schemastore').json.schemas()
