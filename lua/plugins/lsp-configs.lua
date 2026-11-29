@@ -353,9 +353,14 @@ return  --[[@type LazyPluginSpec]]{
               options = {
                 home_manager = {
                   expr = (function()
-                    local part_1 = '(builtins.getFlake (toString ./.))'
-                    local username = string.gsub(vim.fn.system('whoami'), '\n', '')
                     -- local hostname = vim.loop.os_gethostname()
+                    local part_1 = '(builtins.getFlake (toString ./.))'
+                    local cmd = vim.system({ 'whoami' }, { text = true }):wait()
+                    local username = cmd.stdout
+                    if not username then
+                      return ''
+                    end
+
                     local part_2 = ('.homeConfigurations.%s.options'):format(username)
 
                     return part_1 .. part_2
@@ -388,7 +393,6 @@ return  --[[@type LazyPluginSpec]]{
                 })
                 :wait()
               local true_path = file_path.stdout
-
               if not true_path then
                 return ''
               end
