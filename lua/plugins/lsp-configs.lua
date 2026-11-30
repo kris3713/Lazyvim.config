@@ -134,6 +134,24 @@ return  --[[@type LazyPluginSpec]]{
             '*.image'
           ),
         },
+        avalonia_ls = {
+          enabled = true,
+          cmd = {
+            'dotnet',
+            (function()
+              local userhome_dir = os.getenv('HOME')
+              local blob_exp = userhome_dir
+                .. '/.vscode/extensions/avaloniateam.vscode-avalonia-*/vsCodeServer/AvaloniaUI.VSCodeServer.dll'
+              local files = vim.fn.glob(blob_exp)
+              local filepath = (vim.split(files, '\n'))[1]
+
+              return filepath
+            end)(),
+          },
+          root_dir = root_dir_from('*.csproj'),
+          filetypes = { 'axaml' },
+          capabilities = capabilities
+        },
         -- SharpLsp
         sharplsp = {
           enabled = true,
@@ -403,21 +421,15 @@ return  --[[@type LazyPluginSpec]]{
             'dotnet',
             (function()
               local userhome_dir = os.getenv('HOME')
-
               local blob_exp = userhome_dir
                 .. '/.vscode/extensions/tintoy.msbuild-project-tools-*/language-server/MSBuildProjectTools.LanguageServer.Host.dll'
               local files = vim.fn.glob(blob_exp)
-              local file_list = vim.split(files, '\n')
+              local filepath = (vim.split(files, '\n'))[1]
 
-              for _, filepath in ipairs(file_list) do
-                if filepath then
-                  return filepath
-                end
-              end
-
-              return ''
+              return filepath
             end)(),
           },
+          capabilities = capabilities,
         },
         -- cssls
         cssls = {

@@ -79,6 +79,9 @@ vim.filetype.add({
 -- Register msbuild as xml
 vim.treesitter.language.register('xml', { 'msbuild' })
 
+-- Register axaml as xml
+vim.treesitter.language.register('xml', { 'axaml' })
+
 -- Register spec as rpm
 vim.treesitter.language.register('rpmspec', { 'spec' })
 
@@ -87,6 +90,13 @@ vim.filetype.add({
   filename = {
     ['composer.lock'] = 'json',
   },
+})
+
+-- xaml and axaml
+vim.filetype.add({
+  pattern = {
+    [ [[.*\..*axaml]] ] = 'axaml'
+  }
 })
 
 -- Set filetype to Systemd for Systemd unit files
