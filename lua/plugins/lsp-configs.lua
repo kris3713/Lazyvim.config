@@ -264,7 +264,7 @@ return  --[[@type LazyPluginSpec]]{
         },
         -- rpmls
         rpm_ls = {
-          enabled = true,
+          enabled = false,
           cmd = {
             'rpmls',
             '--spec-doc',
@@ -277,7 +277,7 @@ return  --[[@type LazyPluginSpec]]{
         -- rpmspec
         rpmspec = {
           mason = false,
-          enabled = false,
+          enabled = true,
         },
         -- tombi
         tombi = {
