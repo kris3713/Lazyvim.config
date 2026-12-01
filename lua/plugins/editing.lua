@@ -120,13 +120,13 @@ return  --[[@type (LazyPluginSpec[])]]{
 
       keys = {
         {
-          '<leader>m',
+          'M',
           '',
           desc = '+multicursor',
           mode = modes,
         },
         {
-          '<leader>m<up>',
+          'M<up>',
           function()
             mc.lineAddCursor(-1)
           end,
@@ -134,7 +134,7 @@ return  --[[@type (LazyPluginSpec[])]]{
           mode = modes,
         },
         {
-          '<leader>m<down>',
+          'M<down>',
           function()
             mc.lineAddCursor(1)
           end,
@@ -142,7 +142,7 @@ return  --[[@type (LazyPluginSpec[])]]{
           mode = modes,
         },
         {
-          '<leader>m<left>',
+          'M<left>',
           function()
             mc.lineSkipCursor(-1)
           end,
@@ -150,7 +150,7 @@ return  --[[@type (LazyPluginSpec[])]]{
           mode = modes,
         },
         {
-          '<leader>m<right>',
+          'M<right>',
           function()
             mc.lineSkipCursor(1)
           end,
@@ -158,7 +158,7 @@ return  --[[@type (LazyPluginSpec[])]]{
           mode = modes,
         },
         {
-          '<leader>mn',
+          'Mn',
           function()
             mc.matchAddCursor(1)
           end,
@@ -166,7 +166,7 @@ return  --[[@type (LazyPluginSpec[])]]{
           mode = modes,
         },
         {
-          '<leader>ms',
+          'Ms',
           function()
             mc.matchSkipCursor(1)
           end,
@@ -174,7 +174,7 @@ return  --[[@type (LazyPluginSpec[])]]{
           mode = modes,
         },
         {
-          '<leader>mN',
+          'MN',
           function()
             mc.matchAddCursor(-1)
           end,
@@ -182,7 +182,7 @@ return  --[[@type (LazyPluginSpec[])]]{
           mode = modes,
         },
         {
-          '<leader>mS',
+          'MS',
           function()
             mc.matchSkipCursor(-1)
           end,
@@ -208,7 +208,7 @@ return  --[[@type (LazyPluginSpec[])]]{
           mode = 'n',
         },
         {
-          '<leader>mq',
+          'Mq',
           mc.toggleCursor,
           desc = 'Disable and enable cursors',
           mode = modes,
