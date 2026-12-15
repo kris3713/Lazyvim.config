@@ -1,4 +1,4 @@
----@diagnostic disable: missing-fields
+---@diagnostic disable: missing-fields, param-type-mismatch
 
 ---Enable either lua_ls or emmylua_ls
 ---@param lsp_name 'lua_ls' | 'emmylua_ls'
@@ -108,6 +108,13 @@ return  --[[@type LazyPluginSpec]]{
         --   cmd = { 'go-css-lsp' },
         --   filetypes = { 'css' }
         -- },
+        -- make-ls
+        make_ls = {
+          enabled = true,
+          cmd = { 'make-ls' },
+          filetypes = { 'make' },
+          root_dir = root_dir_from('Makefile', 'makefile', 'GNUmakefile'),
+        },
         systemd_lsp = {
           mason = false,
           enabled = true,
@@ -150,7 +157,7 @@ return  --[[@type LazyPluginSpec]]{
           },
           root_dir = root_dir_from('*.csproj'),
           filetypes = { 'axaml' },
-          capabilities = capabilities
+          capabilities = capabilities,
         },
         -- SharpLsp
         sharplsp = {
@@ -182,11 +189,6 @@ return  --[[@type LazyPluginSpec]]{
         },
         -- clangd
         clangd = {
-          mason = false,
-          enabled = true,
-        },
-        -- autotools_ls
-        autotools_ls = {
           mason = false,
           enabled = true,
         },
